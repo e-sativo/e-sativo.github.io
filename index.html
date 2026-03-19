@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Espaço Sativo</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --verde: #2d5a3d; --verde-claro: #4a8c5c; --verde-suave: #a8c5a0;
+    --creme: #f5f0e8; --creme-escuro: #e8e0d0; --dourado: #c9a96e; --texto: #1e2d24;
+  }
+  html { scroll-behavior: smooth; }
+  body { background: var(--creme); font-family: 'DM Sans', sans-serif; color: var(--texto); }
+
+
+  /* ── NAV ── */
+  nav {
+    position: sticky; top: 0; z-index: 100;
+    background: rgba(245,240,232,0.96); backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--creme-escuro);
+    display: flex; justify-content: center; padding: 0 20px;
+  }
+  .nav-inner {
+    max-width: 680px; width: 100%; height: 50px;
+    display: flex; align-items: center; gap: 6px; overflow-x: auto;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  nav a.sec {
+    font-size: 10px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--verde-claro); text-decoration: none; white-space: nowrap;
+    padding: 4px 6px; transition: color 0.2s;
+  }
+  nav a.sec:hover { color: var(--verde); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--verde);
+    padding: 48px 20px 44px;
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute;
+    width: 500px; height: 500px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.06);
+    top: -200px; right: -120px;
+  }
+  .hero::after {
+    content: ''; position: absolute;
+    width: 300px; height: 300px; border-radius: 50%;
+    border: 1px solid rgba(255,255,255,0.04);
+    bottom: -100px; left: -80px;
+  }
+
+  /* Logo no hero */
+  .hero-logo {
+    width: 100%; max-width: 280px;
+    margin-bottom: 20px;
+    position: relative; z-index: 1;
+  }
+  .hero-logo img { width: 100%; height: auto; display: block; filter: brightness(0) invert(1); }
+
+  .hero-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; font-style: italic;
+    color: rgba(255,255,255,0.6);
+    max-width: 320px; line-height: 1.6;
+    position: relative; z-index: 1;
+  }
+
+  /* ── SECTIONS ── */
+  section { max-width: 680px; margin: 0 auto; padding: 12px 20px 0; }
+  #contato { padding-top: 32px; }
+
+  .section-label {
+    font-size: 9px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--verde-claro); margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px; font-weight: 300; color: var(--verde); line-height: 1.2; margin-bottom: 16px;
+  }
+
+  /* ── HUB CARDS ── */
+  .hub-card {
+    display: flex; align-items: stretch;
+    background: white; border: 1px solid var(--creme-escuro); border-radius: 3px;
+    text-decoration: none; margin-bottom: 10px;
+    box-shadow: 0 2px 12px rgba(45,90,61,0.07);
+    transition: transform 0.2s, box-shadow 0.2s; overflow: hidden;
+  }
+  .hub-card:hover { transform: translateY(-2px); box-shadow: 0 6px 24px rgba(45,90,61,0.13); }
+
+  .hub-accent { width: 5px; flex-shrink: 0; }
+  .card-agenda .hub-accent  { background: var(--verde); }
+  .card-cannabis .hub-accent { background: #4a8c3a; }
+  .card-roda .hub-accent    { background: var(--dourado); }
+
+  .hub-body {
+    flex: 1; padding: 18px 20px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+
+  .hub-label {
+    font-size: 9px; font-weight: 500; letter-spacing: 2.5px;
+    text-transform: uppercase; margin-bottom: 3px;
+  }
+  .card-agenda .hub-label  { color: var(--verde-claro); }
+  .card-cannabis .hub-label { color: #4a8c3a; }
+  .card-roda .hub-label    { color: #a07c40; }
+
+  .hub-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 21px; font-weight: 600; color: var(--verde); line-height: 1.15;
+  }
+  .hub-desc { font-size: 11px; color: #8aa090; margin-top: 3px; line-height: 1.4; }
+
+  .hub-arrow { font-size: 20px; flex-shrink: 0; }
+  .card-agenda .hub-arrow  { color: var(--verde); }
+  .card-cannabis .hub-arrow { color: #4a8c3a; }
+  .card-roda .hub-arrow    { color: var(--dourado); }
+
+  /* ── CONTATO ── */
+  .contato-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .contato-btn {
+    flex: 1; min-width: 160px; background: white;
+    border: 1px solid var(--creme-escuro); border-radius: 3px;
+    padding: 14px 16px; display: flex; align-items: center; gap: 12px;
+    text-decoration: none; transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(45,90,61,0.05);
+  }
+  .contato-btn:hover { border-color: var(--verde-suave); transform: translateY(-1px); }
+  .contato-icon { font-size: 20px; }
+  .contato-label {
+    font-size: 9px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--verde-claro); display: block; margin-bottom: 2px;
+  }
+  .contato-value {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 15px; font-weight: 600; color: var(--verde);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 60px; background: var(--verde); padding: 24px 20px;
+    text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px;
+  }
+  footer p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px; font-style: italic; color: rgba(255,255,255,0.35);
+  }
+
+  @media (max-width: 500px) {
+    .contato-row { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="sec" href="#agenda">📅 Agenda</a>
+    <a class="sec" href="#cannabis">🌿 Cannabis</a>
+    <a class="sec" href="#roda">🌀 Roda da Saúde</a>
+    <a class="sec" href="#contato">✉️ Contato</a>
+  </div>
+</nav>
+
+<!-- HERO com logo -->
+<div class="hero">
+  <div class="hero-logo">
+    <img src="logo.svg" alt="Espaço Sativo">
+  </div>
+  <p class="hero-tagline">Espaço de escuta e cuidado com aquilo que é gerado pelo cultivo</p>
+</div>
+
+<!-- AGENDA -->
+<section id="agenda">
+  <a class="hub-card card-agenda" href="https://espacosativo.agendar.cc/" target="_blank" rel="noopener">
+    <div class="hub-accent"></div>
+    <div class="hub-body">
+      <div>
+        <div class="hub-label">Atendimento médico</div>
+        <div class="hub-title">Agendar consulta</div>
+        <div class="hub-desc">Consultas e acompanhamento online</div>
+      </div>
+      <div class="hub-arrow">→</div>
+    </div>
+  </a>
+</section>
+
+<!-- CANNABIS -->
+<section id="cannabis">
+  <a class="hub-card card-cannabis" href="https://e-sativo.github.io/cannabis" target="_blank" rel="noopener">
+    <div class="hub-accent"></div>
+    <div class="hub-body">
+      <div>
+        <div class="hub-label">Curadoria de conteúdo</div>
+        <div class="hub-title">Cannabis Medicinal</div>
+        <div class="hub-desc">Primeiros passos, associações, audiovisual e importadores</div>
+      </div>
+      <div class="hub-arrow">→</div>
+    </div>
+  </a>
+</section>
+
+<!-- RODA -->
+<section id="roda">
+  <a class="hub-card card-roda" href="https://e-sativo.github.io/roda" target="_blank" rel="noopener">
+    <div class="hub-accent"></div>
+    <div class="hub-body">
+      <div>
+        <div class="hub-label">Comunidade · 8h às 9h</div>
+        <div class="hub-title">Roda da Saúde</div>
+        <div class="hub-desc">Encontros quinzenais · programação e materiais</div>
+      </div>
+      <div class="hub-arrow">→</div>
+    </div>
+  </a>
+</section>
+
+<!-- CONTATO -->
+<section id="contato">
+  <div class="section-label">Fale conosco</div>
+  <div class="section-title">Contato</div>
+  <div class="contato-row">
+    <a class="contato-btn" href="https://wa.me/5585981323400" target="_blank" rel="noopener">
+      <span class="contato-icon">📲</span>
+      <div><span class="contato-label">WhatsApp</span><span class="contato-value">(85) 98132-3400</span></div>
+    </a>
+    <a class="contato-btn" href="/cdn-cgi/l/email-protection#1f757e7c70727a733172797c5f78727e7673317c7072">
+      <span class="contato-icon">✉️</span>
+      <div><span class="contato-label">E-mail</span><span class="contato-value"><span class="__cf_email__" data-cfemail="a6ccc7c5c9cbc3ca88cbc0c5e6c1cbc7cfca88c5c9cb">[em
